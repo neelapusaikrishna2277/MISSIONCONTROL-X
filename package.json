@@ -1,0 +1,15 @@
+{
+  "name": "missioncontrol-x",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Trustworthy multi-agent operations and reliability platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1120"><meta name="description" content="MissionControl X — trustworthy multi-agent operations and reliability platform">
+  <title>MissionControl X · Operations</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">✳</span><span><b>MISSIONCONTROL X</b><small>AI OPERATIONS PLATFORM</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav active" href="#overview">▦ <span>Overview</span></a>
+    <a class="nav" href="#agents">◈ <span>Agent network</span></a>
+    <a class="nav" href="#missions">▤ <span>Mission history</span></a>
+    <a class="nav" href="#approvals">✓ <span>Approvals</span><span id="approval-count" class="nav-count">0</span></a>
+    <div class="sidebar-bottom"><span class="pulse-dot"></span><span><b>Local workspace</b><small>SQLite · persistent history</small></span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">MISSION CONTROL / WORKSPACE</div><h1>Operations overview</h1></div><div class="top-right"><span id="mode-pill" class="mode-pill">DEMO MODE</span><span id="health-dot" class="health-dot" title="Backend status"></span></div></header>
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow light">AUTONOMOUS WORKFLOW ORCHESTRATION</div><h2>Complex goals.<br><em>Coordinated intelligence.</em></h2><p>Launch a mission, watch specialist agents collaborate, inspect evidence and approve gated operations.</p><a href="#launch" class="hero-link">Create a mission <span>↗</span></a></div>
+      <div class="orbit" aria-hidden="true"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-core">✳</div><i class="orbit-node n1">P</i><i class="orbit-node n2">R</i><i class="orbit-node n3">A</i><i class="orbit-node n4">V</i></div>
+    </section>
+    <section class="stats-grid" aria-label="Mission statistics">
+      <article class="stat-card"><span>TOTAL MISSIONS</span><strong id="stat-total">—</strong><small>Persisted in workspace</small></article>
+      <article class="stat-card"><span>ACTIVE MISSIONS</span><strong id="stat-active">—</strong><small>Currently processing</small></article>
+      <article class="stat-card"><span>COMPLETED</span><strong id="stat-completed">—</strong><small>Passed workflow verification</small></article>
+      <article class="stat-card"><span>NEEDS ATTENTION</span><strong id="stat-attention">—</strong><small>Failed or awaiting approval</small></article>
+    </section>
+    <section class="content-grid">
+      <article class="panel launch-panel" id="launch"><div class="panel-head"><div><div class="eyebrow">NEW WORKFLOW</div><h3>Launch a mission</h3></div><span class="step-tag">01 / CREATE</span></div>
+        <form id="mission-form"><label for="mission-title">Mission name <span>OPTIONAL</span></label><input id="mission-title" maxlength="120" placeholder="e.g. Investigate elevated API latency">
+          <label for="objective">Mission objective</label><textarea id="objective" required minlength="5" maxlength="5000" rows="5" placeholder="Describe the goal, available context, expected outcome and constraints..."></textarea>
+          <div class="form-row"><div class="field"><label for="mode">Execution provider</label><select id="mode"><option value="demo">Deterministic Demo (no key)</option><option value="real">Gemini API (requires key)</option></select></div><div class="field"><label for="scenario">Reliability scenario</label><select id="scenario"><option value="none">Normal execution</option><option value="transient">Transient failure + retry</option><option value="approval">Human approval gate</option><option value="rejection">Approval rejection</option></select></div></div>
+          <div class="form-foot"><p>Demo mode is local and clearly labeled as simulated.</p><button class="primary-btn" id="launch-btn" type="submit">Launch mission <span>→</span></button></div>
+        </form>
+      </article>
+      <article class="panel activity-panel"><div class="panel-head"><div><div class="eyebrow">LIVE WORKSPACE</div><h3>Recent missions</h3></div><button class="text-btn" id="refresh-btn" type="button">↻ Refresh</button></div><div id="mission-list" class="mission-list"><div class="empty-state">Loading mission history…</div></div></article>
+    </section>
+    <section class="panel agent-panel" id="agents"><div class="panel-head"><div><div class="eyebrow">SPECIALIST NETWORK</div><h3>Agent roster</h3></div><span class="subtle">Role definitions exposed by backend</span></div><div id="agent-grid" class="agent-grid"><div class="empty-state">Loading agents…</div></div></section>
+    <section class="panel approvals-panel" id="approvals"><div class="panel-head"><div><div class="eyebrow">HUMAN-IN-THE-LOOP</div><h3>Pending approvals</h3></div><span class="approval-tag">CONTROL GATE</span></div><div id="approval-list" class="approval-list"><div class="empty-state">No pending approvals.</div></div></section>
+    <footer>MISSIONCONTROL X <span>·</span> Multi-agent reliability platform <span>·</span> Results are not a substitute for independent review.</footer>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="detail-dialog" class="detail-dialog"><div class="dialog-head"><div><div class="eyebrow">MISSION TRACE</div><h3 id="dialog-title">Mission details</h3></div><button id="dialog-close" class="icon-btn" aria-label="Close">×</button></div><div id="dialog-body"></div></dialog>
+<script src="/app.js" defer></script>
+</body></html>
